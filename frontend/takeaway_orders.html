@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Crave Hub - Takeaway Orders</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div id="sidebar-container"></div>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <h1 style="color: white;">Takeaway Order</h1>
+
+            <!-- Customer Info -->
+            <div class="customer-info" style="margin-bottom: 20px;">
+                <label for="customerName" style="color: white; display: block; margin-bottom: 8px;">Customer
+                    Name:</label>
+                <input type="text" id="customerName" placeholder="Enter customer name"
+                    style="padding: 10px; width: 300px; border-radius: 6px; border: 1px solid #2A2A2A; background-color: #2A2A2A; color: white;">
+            </div>
+
+            <!-- Main Order Layout: Menu on Left, Order Summary on Right -->
+            <div class="takeaway-order-layout">
+                <!-- Left Side: Menu Items -->
+                <div class="takeaway-menu-section">
+                    <h3>Menu Items</h3>
+                    <input type="text" id="menuSearch" class="menu-search-input" placeholder="Search menu items...">
+                    <div class="menu-items-grid" id="menuItems">
+                        <!-- Menu items populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Right Side: Order Summary -->
+                <div class="takeaway-order-summary">
+                    <h3>Order Summary</h3>
+                    <div id="selectedItemsList" class="selected-items-list">
+                        <!-- Selected items will be populated by JS -->
+                    </div>
+                    <div class="waiter-section" style="margin: 15px 0;">
+                        <label for="waiterNameInput" style="color: white; display: block; margin-bottom: 5px; font-size: 14px;">Waiter Name:</label>
+                        <input type="text" id="waiterNameInput" placeholder="Enter waiter name" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #444; background-color: #2a2a2a; color: white; font-size: 14px;">
+                    </div>
+                    <div class="discount-section" style="margin: 15px 0;">
+                        <label for="discountInput" style="color: white; display: block; margin-bottom: 5px; font-size: 14px;">Discount (%):</label>
+                        <input type="number" id="discountInput" min="0" max="100" step="0.01" value="0" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #444; background-color: #2a2a2a; color: white; font-size: 14px;" oninput="updateTotalWithDiscount()">
+                    </div>
+                    <div class="note-section" style="margin: 15px 0;">
+                        <label for="orderNoteInput" style="color: white; display: block; margin-bottom: 5px; font-size: 14px;">Order Note:</label>
+                        <textarea id="orderNoteInput" placeholder="Enter order note (optional)" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #444; background-color: #2a2a2a; color: white; font-size: 14px; resize: vertical; min-height: 60px; font-family: inherit;"></textarea>
+                    </div>
+                    <div class="order-total">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span style="color: #aaa;">Subtotal:</span>
+                            <span style="color: #aaa;" id="subtotalAmount">Rs. 0.00</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;" id="discountRow" style="display: none;">
+                            <span style="color: #aaa;">Discount:</span>
+                            <span style="color: #4caf50;" id="discountAmount">Rs. 0.00</span>
+                        </div>
+                        <strong>Total: Rs. <span id="totalAmount">0.00</span></strong>
+                    </div>
+                    <div class="payment-received-section" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #444;">
+                        <label for="amountReceivedInput" style="color: white; display: block; margin-bottom: 6px; font-size: 14px;">Amount received (Rs.):</label>
+                        <input type="number" id="amountReceivedInput" min="0" step="0.01" placeholder="0" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #444; background-color: #2a2a2a; color: white; font-size: 14px;" oninput="updateTakeawayPaymentBalance()">
+                        <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 15px;">
+                            <span style="color: #aaa;">Balance to return:</span>
+                            <strong id="balanceReturn" style="color: #4caf50;">Rs. 0.00</strong>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn-primary" id="placeOrderBtn">Place Order</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Takeaway Orders Table -->
+            <div class="takeaway-orders-table-section" style="margin-top: 40px;">
+                <h2 style="color: white; margin-bottom: 20px;">Takeaway Orders</h2>
+                <div class="orders-table-container">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Customer Name</th>
+                                <th>Waiter</th>
+                                <th>Date & Time</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="takeawayOrdersTableBody">
+                            <!-- Orders will be loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Order Modal -->
+    <div id="orderModal" class="order-modal" style="display: none;">
+        <div class="order-modal-content">
+            <span class="close-modal" onclick="closeOrderModal()">&times;</span>
+            <h2 id="modalTitle">Edit Order</h2>
+            <div id="modalContent">
+                <!-- Modal content will be populated by JS -->
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script src="js/webchannel.js"></script>
+<script src="js/db_utils.js"></script>
+<script src="js/print_utils.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/takeaway_orders.js"></script>
